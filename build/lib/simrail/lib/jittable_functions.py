@@ -11,7 +11,8 @@ def compute_fastsim_core(
     normal_force, friction,
     L_x, L_y, L_phi,
     nu_x, nu_y, phi, v_x,
-    discretization
+    discretization,
+    bound = "parabolic" # parabolic, pressure
 ):
     """
     JIT-compiled core FASTSIM algorithm.
@@ -34,7 +35,14 @@ def compute_fastsim_core(
     g_bound = np.zeros((discretization, discretization))
     
     # Pre-compute constants
-    g_const = 2 * normal_force * friction / (np.pi * a_sq * a * b)
+    if bound == "parabolic":
+        g_const = 2 * normal_force * friction / (np.pi * a_sq * a * b)
+    elif bound == "pressure":
+        g_const = 3 * normal_force * friction / (2 * np.pi * a_sq * b)
+    else:
+        raise TypeError(
+            "Error in FASTSIM calculation: not a correct pressure profile"
+        )
     L_x_v_q = L_x * v_x / q
     L_y_v_q = L_y * v_x / q
     nu_x_L_x = nu_x / L_x
@@ -79,7 +87,10 @@ def compute_fastsim_core(
                 continue
             
             # Compute traction bound
-            g_bound[kk, jj] = g_const * (a_y_sq - x_val_sq)
+            if bound == "parabolic":
+                g_bound[kk, jj] = g_const * (a_y_sq - x_val_sq)
+            else:
+                g_bound[kk, jj] = g_const * np.sqrt(a_y_sq - x_val_sq)
             
             # Pre-compute x-dependent terms
             c_y = (nu_y + phi * x_val) * v_x

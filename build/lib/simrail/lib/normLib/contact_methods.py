@@ -206,8 +206,6 @@ class kik_pio_normal_contact(normal_contact):
         x_patch = [],
         y_patch = [],
         pressure_patch = [],
-        x_interp = np.zeros(1,),
-        xl_0 = 0,
         Rlocal = 0,
     ):
         super().__init__()
@@ -217,8 +215,6 @@ class kik_pio_normal_contact(normal_contact):
         self.x_patch = x_patch
         self.y_patch = y_patch
         self.pressure_patch = pressure_patch
-        self.xl_patch = x_interp
-        self.xl_0 = xl_0
         self.Rlocal = Rlocal
 
     def reset_to_zero(self):

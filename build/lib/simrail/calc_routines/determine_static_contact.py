@@ -7,7 +7,7 @@ from tqdm import tqdm
 from simrail.lib.geoLib.contact_wheel_rail import wheel, rail
 from simrail.lib.contact_material import material
 from simrail.lib.normLib.contact_methods import eqv_el_normal_contact, kik_pio_normal_contact
-
+from simrail.lib.jittable_functions import interpolator
 
 # TODO move this from here. It should be in a more globally accessible place
 def calc_global_force(contact_patches):
@@ -33,6 +33,19 @@ def iterative_Q_search(
 
     return np.abs(total_force - Q_solve)
 
+def initial_dz(Wheel, Rail, Q_solve, delta_ref=1.5e-4, Q_ref=5e4):
+    """Starting Dz inside the contact: first-contact height + estimated approach for Q_solve.
+    Call after Wheel.calculate_position() for the current y."""
+    rail_x = Rail.rail_profile_pos[:, 0]
+    rail_y = Rail.rail_profile_pos[:, 1]
+    wx = Wheel.wheel_profile_pos[:, 0]
+    wy = Wheel.wheel_profile_pos[:, 1]
+    
+    m = (rail_x >= wx.min()) & (rail_x <= wx.max())           # np.interp clamps outside the wheel profile
+    gap = rail_y[m] - interpolator(rail_x[m], wx, wy)         # signed: > 0 means wheel below rail
+    z_touch = Wheel.dynamic_state.state_z + gap.min()         # state_z already included in wheel_profile_pos
+
+    return z_touch + delta_ref * (Q_solve / Q_ref) ** (2.0 / 3.0)
 
 def static_contact(
     deltays: np.ndarray[float],
@@ -78,10 +91,8 @@ def static_contact(
         Wheel.set_dynamic_state(new_state)
         Wheel.calculate_position()
 
-        if deltyIndx == 0 and Wheel.lr == RIGHT:
-            Dz0 = 0.002
-        elif deltyIndx == 0 and Wheel.lr == LEFT:
-            Dz0 = 0.008
+        if deltyIndx == 0:
+            Dz0 = initial_dz(Wheel, Rail, Q_solve)
         else:
             Dz0 = dz0_prew
 
