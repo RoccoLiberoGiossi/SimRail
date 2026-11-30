@@ -1,0 +1,131 @@
+Metadata-Version: 2.4
+Name: simrail
+Version: 0.1.0
+Summary: SimRail project converted from Conda environment
+Requires-Python: <3.13,>=3.12
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: asttokens==3.0.0
+Requires-Dist: colorama==0.4.6
+Requires-Dist: comm==0.2.2
+Requires-Dist: contourpy==1.3.1
+Requires-Dist: cycler==0.11.0
+Requires-Dist: debugpy==1.6.7
+Requires-Dist: decorator==5.1.1
+Requires-Dist: exceptiongroup==1.2.2
+Requires-Dist: executing==2.1.0
+Requires-Dist: fonttools==4.51.0
+Requires-Dist: importlib-metadata==8.5.0
+Requires-Dist: ipykernel==6.29.5
+Requires-Dist: ipython==8.31.0
+Requires-Dist: jedi==0.19.2
+Requires-Dist: jupyter-client
+Requires-Dist: jupyter-core==5.7.2
+Requires-Dist: kiwisolver>=1.4.4
+Requires-Dist: matplotlib==3.9.2
+Requires-Dist: matplotlib-inline==0.1.7
+Requires-Dist: nest-asyncio==1.6.0
+Requires-Dist: numpy==1.26.4
+Requires-Dist: packaging==24.2
+Requires-Dist: parso==0.8.4
+Requires-Dist: pickleshare
+Requires-Dist: pillow==11.0.0
+Requires-Dist: platformdirs==4.3.6
+Requires-Dist: ply==3.11
+Requires-Dist: prompt-toolkit==3.0.48
+Requires-Dist: psutil>=5.9.0
+Requires-Dist: pure-eval==0.2.3
+Requires-Dist: pygments==2.18.0
+Requires-Dist: pyparsing==3.2.0
+Requires-Dist: pyqt5==5.15.10
+Requires-Dist: pyqt5-sip==12.13.0
+Requires-Dist: python-dateutil==2.9.0post0
+Requires-Dist: pyzmq==26.2.0
+Requires-Dist: scipy==1.14.1
+Requires-Dist: six==1.16.0
+Requires-Dist: stack-data==0.6.3
+Requires-Dist: tornado==6.4.2
+Requires-Dist: tqdm==4.66.5
+Requires-Dist: traitlets==5.14.3
+Requires-Dist: typing-extensions==4.12.2
+Requires-Dist: unicodedata2==15.1.0
+Requires-Dist: wcwidth==0.2.13
+Requires-Dist: zipp==3.21.0
+Requires-Dist: numba
+Provides-Extra: dev
+Requires-Dist: build; extra == "dev"
+Requires-Dist: setuptools>=75.1.0; extra == "dev"
+Requires-Dist: wheel>=0.44.0; extra == "dev"
+Dynamic: license-file
+
+# SimRail
+
+A Python repository for railway wheel-rail contact mechanics simulations.
+
+## Overview
+
+SimRail provides modular tools for modeling and analyzing wheel-rail contact, including both normal and tangential contact problems. The library is organized for extensibility and research use.
+
+## Directory Structure
+
+- `lib/contact_settings.py`  
+  Simulation coefficients, constants, and profile paths.
+
+- `lib/contact_material.py`  
+  Material properties and friction models.
+
+- `lib/geoLib/contact_wheel_rail.py`  
+  Wheel and rail geometry classes.
+
+- `lib/dynLib/contact_dyn_state.py`  
+  Dynamic state management for wheel/rail movement.
+
+- `lib/normLib/contact_methods.py`  
+  Normal contact models: equivalent ellipse and Kik-Piotrowski.
+
+- `lib/normLib/contact_solver.py`  
+  Solver for normal contact patches.
+
+- `lib/tanLib/tangent_methods.py`  
+  Tangential contact models (FASTSIM), creepage.
+
+- `calc_routines/determine_static_contact.py`  
+  Routines for static contact calculations.
+
+- `example_use.ipynb`  
+  Step-by-step usage and visualization notebook.
+
+- `fastsim_example.ipynb`  
+  Tangential contact (FASTSIM) demonstration notebook.
+
+## Getting Started
+
+1. **Install dependencies**  
+   Run the following commands:
+   ```bash
+   conda env create -f environment.yml
+   conda activate SimRail
+   ```
+
+2. **Explore the notebooks**  
+   - `example_use.ipynb` for basic workflow and visualization.
+   - `fastsim_example.ipynb` for tangential contact calculations.
+
+3. **Typical workflow**
+   - Import modules from `lib/`.
+   - Initialize wheel, rail, and material objects.
+   - Set dynamic states and calculate positions.
+   - Solve normal contact using `NormalContactSolver`.
+   - Analyze and visualize results.
+
+## Example
+
+See first `example_use.ipynb` for a complete example, including plotting and result analysis. A simple implementation of FASTSIM is done for the equivalent contact in  `fastsim_example.ipynb`.
+
+## License
+
+For research and educational use, see the LICENSE file.
+
+## A small explanation
+
+A small explanation is given in the file `a_paper_explanation.pdf` for the solution of the equivalent contact method. Here, the results of SimRail are also compaared with the ones obtained with the commertial software SIMPACK.

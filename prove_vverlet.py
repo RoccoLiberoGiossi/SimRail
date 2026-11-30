@@ -1,12 +1,12 @@
-from lib.contact_settings import *
-from lib.contact_material import material
-from lib.geoLib.contact_wheel_rail import wheel, rail
-from lib.dynLib.contact_dyn_state import dynamic_state
-from lib.normLib.contact_methods import eqv_el_normal_contact, kik_pio_normal_contact
-from lib.normLib.contact_solver import NormalContactSolver
-from lib.tanLib.tangent_methods import fastsim, tangent_creepage
-from lib.contact_material import kalker_coefficients
-from calc_routines.determine_static_contact import static_contact
+from simrail.lib.contact_settings import *
+from simrail.lib.contact_material import material
+from simrail.lib.geoLib.contact_wheel_rail import wheel, rail
+from simrail.lib.dynLib.contact_dyn_state import dynamic_state
+from simrail.lib.normLib.contact_methods import eqv_el_normal_contact, kik_pio_normal_contact
+from simrail.lib.normLib.contact_solver import NormalContactSolver
+from simrail.lib.tanLib.tangent_methods import fastsim, tangent_creepage
+from simrail.lib.contact_material import kalker_coefficients
+from simrail.calc_routines.determine_static_contact import static_contact
 
 import matplotlib.pyplot as plt
 from scipy.integrate import solve_ivp

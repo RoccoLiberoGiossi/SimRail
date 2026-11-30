@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simrail"
+version = "0.1.0"
+description = "SimRail project converted from Conda environment"
+readme = "README.md"
+requires-python = ">=3.12, <3.13"
+
+dependencies = [
+    "asttokens==3.0.0",
+    "colorama==0.4.6",
+    "comm==0.2.2",
+    "contourpy==1.3.1",
+    "cycler==0.11.0",
+    "debugpy==1.6.7",
+    "decorator==5.1.1",
+    "exceptiongroup==1.2.2",
+    "executing==2.1.0",
+    "fonttools==4.51.0",
+    "importlib-metadata==8.5.0",
+    "ipykernel==6.29.5",
+    "ipython==8.31.0",
+    "jedi==0.19.2",
+    "jupyter-client",
+    "jupyter-core==5.7.2",
+    "kiwisolver>=1.4.4",
+    "matplotlib==3.9.2",
+    "matplotlib-inline==0.1.7",
+    "nest-asyncio==1.6.0",
+    "numpy==1.26.4",
+    "packaging==24.2",
+    "parso==0.8.4",
+    "pickleshare",
+    "pillow==11.0.0",
+    "platformdirs==4.3.6",
+    "ply==3.11",
+    "prompt-toolkit==3.0.48",
+    "psutil>=5.9.0",
+    "pure-eval==0.2.3",
+    "pygments==2.18.0",
+    "pyparsing==3.2.0",
+    "pyqt5==5.15.10",
+    "pyqt5-sip==12.13.0",
+    "python-dateutil==2.9.0post0",
+    "pyzmq==26.2.0",
+    "scipy==1.14.1",
+    "six==1.16.0",
+    "stack-data==0.6.3",
+    "tornado==6.4.2",
+    "tqdm==4.66.5",
+    "traitlets==5.14.3",
+    "typing-extensions==4.12.2",
+    "unicodedata2==15.1.0",
+    "wcwidth==0.2.13",
+    "zipp==3.21.0",
+    "numba",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build",
+    "setuptools>=75.1.0",
+    "wheel>=0.44.0",
+]
+
+# --- ADD THIS SECTION ---
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Include non-Python configuration and profile data inside the wheel
+[tool.setuptools.package-data]
+"*" = ["*.txt"]
+
+[tool.setuptools.data-files]
+"Profiles/Rail_Profiles" = ["Profiles/Rail_Profiles/*.txt"]
+"Profiles/Wheel_Profiles" = ["Profiles/Wheel_Profiles/*.txt"]
