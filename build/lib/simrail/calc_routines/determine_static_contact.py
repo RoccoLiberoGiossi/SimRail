@@ -58,6 +58,7 @@ def static_contact(
     tollerance: float = 50,
     max_iter: int = 100,
     method: str = "hybr",
+    new_state: dynamic_state = None
 ):
     if not isinstance(Wheel, wheel):
         raise TypeError("Error in contact forces calculation: wheel not given")
@@ -81,7 +82,8 @@ def static_contact(
                 (len(deltays) * discretization, discretization + 2), dtype=np.float64
             )
 
-    new_state = dynamic_state()
+    if new_state is None:
+        new_state = dynamic_state()
 
     dz0_prew = 0
 

@@ -189,7 +189,7 @@ class fastsim:
         mu, G, kalker,
         xl, discratization,
         bound="pressure", # parabolic
-        spin_flex="L1",
+        spin_flex="Lphi",
     ):
         """pz[j,i]: normal pressure at (y[j], x[i]) (uniform grids). creep=(vx, vy, phi).
         kalker: callable(a/b) -> (c11,c22,c23) for the equivalent ellipse of each zone (e.g. your elliptic lookup),
